@@ -1,23 +1,238 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Osaid Phone</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osaid Phone | Phones and Accessories</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #182230;
+            --muted: #667085;
+            --accent: #176b87;
+            --paper: #f5f7f8;
+            --line: #e4e9ec;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav, main, footer {
+            width: min(1080px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .nav {
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            color: var(--ink);
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: -0.03em;
+        }
+
+        .nav a:last-child {
+            color: var(--muted);
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        .hero {
+            margin: 42px 0 52px;
+            padding: clamp(32px, 6vw, 64px);
+            border-radius: 18px;
+            color: #fff;
+            background: linear-gradient(115deg, #12394d, #176b87 68%, #5b9ca9);
+        }
+
+        .eyebrow {
+            margin: 0 0 12px;
+            color: #d3edf1;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            max-width: 600px;
+            margin: 0;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.08;
+            letter-spacing: -0.04em;
+        }
+
+        .hero p {
+            max-width: 520px;
+            margin: 18px 0 0;
+            color: #e4f1f3;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: 1.7rem;
+            letter-spacing: -0.03em;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            padding-bottom: 64px;
+        }
+
+        .card {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: #fff;
+        }
+
+        .card img {
+            display: block;
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            background: #edf1f3;
+        }
+
+        .card-body { padding: 20px; }
+
+        .card h3 {
+            margin: 0 0 8px;
+            font-size: 1.15rem;
+        }
+
+        .price {
+            margin: 0 0 18px;
+            color: var(--muted);
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .button:hover { background: #11566d; }
+
+        footer {
+            padding: 22px 0 30px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.82rem;
+            line-height: 1.6;
+        }
+
+        footer a { color: var(--accent); }
+
+        @media (max-width: 760px) {
+            .products { grid-template-columns: 1fr 1fr; }
+            .card img { height: 200px; }
+        }
+
+        @media (max-width: 520px) {
+            .nav, main, footer { width: min(100% - 28px, 1080px); }
+            .hero { margin: 24px 0 38px; border-radius: 14px; }
+            .section-heading { display: block; }
+            .section-heading p { margin-top: 7px; }
+            .products { grid-template-columns: 1fr; gap: 14px; padding-bottom: 42px; }
+            .card img { height: 240px; }
+        }
+    </style>
 </head>
 <body>
-    <h1>Welcome to Osaid Phone</h1>
-    <p>Your electronics online store</p>
+    <header class="topbar">
+        <nav class="nav" aria-label="Main navigation">
+            <a class="brand" href="#top">Osaid Phone</a>
+            <a href="#products">Our products</a>
+        </nav>
+    </header>
 
-    <h2>Our Products</h2>
+    <main id="top">
+        <section class="hero">
+            <p class="eyebrow">Phones and everyday essentials</p>
+            <h1>Find your next favorite device.</h1>
+            <p>Browse a simple selection of phones and accessories, with the details you need to choose what works for you.</p>
+        </section>
 
-    <h3>iPhone</h3>
-    <p>Price: $999</p>
+        <section id="products" aria-labelledby="products-title">
+            <div class="section-heading">
+                <h2 id="products-title">Our Products</h2>
+                <p>Selected phones and accessories</p>
+            </div>
 
-    <h3>Samsung</h3>
-    <p>Price: $799</p>
+            <div class="products">
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1573920011216-d5512d853380?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Silver iPhone on a clean white surface" loading="lazy">
+                    <div class="card-body">
+                        <h3>iPhone</h3>
+                        <p class="price">Price: $999</p>
+                        <a class="button" href="https://www.apple.com/iphone/" target="_blank" rel="noopener noreferrer">View product</a>
+                    </div>
+                </article>
 
-    <h3>Redmi Charger</h3>
-    <p>Price: $15</p>
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1610792516820-2bff50c652a2?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Samsung Galaxy phone on a dark surface" loading="lazy">
+                    <div class="card-body">
+                        <h3>Samsung</h3>
+                        <p class="price">Price: $799</p>
+                        <a class="button" href="https://www.samsung.com/global/galaxy/" target="_blank" rel="noopener noreferrer">View product</a>
+                    </div>
+                </article>
 
-    <button>Buy Now</button>
+                <article class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/74/White_charger.jpg" alt="White mobile phone charger" loading="lazy">
+                    <div class="card-body">
+                        <h3>Redmi Charger</h3>
+                        <p class="price">Price: $15</p>
+                        <a class="button" href="https://www.mi.com/global/" target="_blank" rel="noopener noreferrer">View product</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Product photos: iPhone and Samsung images from <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Unsplash</a>. Charger photo by Amit72047 via <a href="https://commons.wikimedia.org/wiki/File:White_charger.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+    </footer>
 </body>
 </html>
