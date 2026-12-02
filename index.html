@@ -163,6 +163,39 @@
         }
 
         footer a { color: var(--accent); }
+        .announcement-box {
+    margin-bottom: 36px;
+    padding: 20px 24px;
+    border: 1px solid #cce3de;
+    border-radius: 12px;
+    background: #eaf4f4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.announcement-box h3 {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+    color: #0b4f6c;
+}
+
+.announcement-box p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #2b5968;
+}
+
+.badge {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.75rem;
+}
 
         @media (max-width: 760px) {
             .products { grid-template-columns: 1fr 1fr; }
@@ -230,6 +263,13 @@
                 </article>
             </div>
         </section>
+        <div class="announcement-box">
+    <div>
+        <h3>⚡ Special Offer - Free Delivery</h3>
+        <p>Get free shipping on all accessory orders over $25 this week.</p>
+    </div>
+    <a class="button" href="#products">Shop Now</a>
+</div>
     </main>
 
     <footer>
